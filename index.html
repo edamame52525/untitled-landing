@@ -1,0 +1,30 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>無題</title>
+<link rel="stylesheet" href="scraps.css"><style>
+body{margin:0;background:#243645;color:ivory;font:14px serif}canvas{display:block}nav,aside{position:fixed;left:4vw;bottom:5vh}nav{display:grid;text-shadow:0 2px 5px black}button,a{font:inherit;letter-spacing:.12em;text-align:left;color:inherit;background:none;border:0;cursor:pointer;padding:8px;text-shadow:inherit}button:hover,a:hover{color:#ffbf77}aside{bottom:30%;background:#142828ef;padding:20px;width:min(315px,80vw);max-height:55vh;overflow:auto}input{display:block;width:95%;background:none;border:0;border-bottom:1px solid #977;color:white;padding:9px 0}a{display:inline-block;overflow-wrap:anywhere}body:after{content:'';position:fixed;inset:0;pointer-events:none;background:linear-gradient(35deg,#08112499,transparent 28%)}
+nav,aside{z-index:1}
+aside{bottom:max(30vh,calc(5vh + 264px));max-height:min(55vh,calc(95vh - 316px))}
+@media(max-height:560px){aside{left:auto;right:3vw;bottom:5vh;max-height:76vh;width:min(315px,55vw)}}
+:where(#places){display:none}
+#waitScene{position:fixed;inset:0;z-index:100;background:linear-gradient(165deg,#26485b,#142832 76%);color:#f5e9cd;display:grid;place-content:center;gap:15px;text-align:center;letter-spacing:.22em;transition:opacity .4s}
+#waitScene .line{height:3px;width:min(54vw,265px);background:#c1ddd337;overflow:hidden}
+#waitScene .line:after{content:'';display:block;height:100%;background:#ecc38a;transform-origin:left;animation:arrival 12s ease-out forwards}
+@keyframes arrival{from{transform:scaleX(.04)}to{transform:scaleX(.84)}}
+#waitScene.prepared .line:after{animation:none;transform:scaleX(.9)}
+#waitScene.ready .line:after{transform:scaleX(1);transition:transform .2s}
+#waitScene.ready{opacity:0;transition-delay:.25s;pointer-events:none}
+#waitScene.failed .line{display:none}
+@media(prefers-reduced-motion:reduce){#waitScene .line:after{animation:none;transform:scaleX(.4)}}
+</style>
+<div id="waitScene" role="status"><span>読み込み中</span><div class="line" aria-hidden="true"></div></div>
+<script>
+window.addEventListener('error',event=>{
+ const wait=document.getElementById('waitScene')
+ if(!wait||wait.classList.contains('ready')||(!event.message&&event.target.tagName!=='SCRIPT'))return
+ wait.className='failed'
+ wait.querySelector('span').textContent='景色を読み込めませんでした'
+ if(!wait.querySelector('a')){const link=document.createElement('a');link.href=location.href;link.textContent='再読み込み';wait.append(link)}
+},true)
+</script>
+<button id="places" aria-controls="routes" aria-expanded="false">☰　移動</button><nav id="routes"><button data-v="0">00　踊り場</button><button data-v="1">01　席に着く</button><button data-v="2">02　音楽</button><button data-v="3">03　しおり</button><button data-v="pc">04　パソコン</button><button data-v="4">05　手すりへ</button><button data-v="5">06　渡り廊下</button></nav>
+<aside hidden aria-label="レコード棚"><header>レコード<button aria-label="音楽を閉じる" data-v="0">×</button></header><div class="shelf"></div><small role="status"></small></aside>
+<script src="landing.js" defer></script></html>

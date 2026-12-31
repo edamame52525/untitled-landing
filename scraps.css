@@ -218,3 +218,17 @@ aside header button{padding:1px 4px;font:20px serif}
  #portable .bezel{box-shadow:0 0 0 2px #22292a}
  #portable:after{display:none}
 }
+
+#portable .fold,#portable .cassette{display:none}
+@media(max-width:760px),(max-height:560px),(pointer:coarse){
+ #portable .rim .fold{display:block;margin-left:auto;width:23px;height:22px;font-size:17px}
+ #portable .rim button:last-child{margin-left:2px}
+ #portable .rim{letter-spacing:0;gap:3px}
+ #portable.pocketed{width:72px!important;height:92px;padding:4px;border-radius:8px;box-shadow:inset 1px 1px #fff9,inset -2px -3px #52483766,0 3px #514c44,0 5px #242323,2px 8px 9px #16110d77}
+ #portable.pocketed :is(.rim,.keys,.bezel),#portable.pocketed:after{display:none}
+ #portable.pocketed .cassette{position:relative;display:grid;justify-items:center;align-content:space-around;width:100%;height:100%;background:none;color:#38332b;box-shadow:none}
+ #portable .cassette b{font: bold 9px monospace;letter-spacing:.1em;text-shadow:0 1px #fffa}
+ #portable .cassette b:before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:#b46435;box-shadow:0 0 0 1px #544a35;margin:0 6px 1px 0}
+ #portable .cassette span{width:53px;background:linear-gradient(160deg,#36484c,#142225);border-radius:4px;color:#d7cbb1;font:14px/25px monospace;box-shadow:0 1px #fff9,inset 0 2px 2px #111;border:1px solid #27241f}
+ #portable .cassette em{background:linear-gradient(#eb995f,#ad5327);width:34px;border-radius:3px;box-shadow:0 2px #512c1e,0 3px 3px #30221588;color:ivory;font:12px/19px sans-serif}
+}
